@@ -103,7 +103,7 @@ export const education: EducationEntry[] = [
     period: "2022 — 2026",
     score: "3.93 / 4.00",
     scoreLabel: "CGPA",
-    highlight: "1st in Batch",
+    highlight: "1st in Batch (New Campus)",
     resultUrl: "/documents/BCSF22M512.pdf",
     resultLabel: "View result card",
     primary: true,
