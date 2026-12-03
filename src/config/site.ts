@@ -86,7 +86,7 @@ export const hero: HeroConfig = {
   indicators: [
     { label: "BS Computer Science", value: "PUCIT" },
     { label: "CGPA", value: "3.93 / 4.00" },
-    { label: "Rank", value: "1st in Batch" },
+    { label: "Rank", value: "1st in Batch (New Campus)" },
   ],
 };
 
