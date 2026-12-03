@@ -1143,7 +1143,7 @@ export const leadership: LeadershipEntry[] = [
 // ============================================================================
 export const achievements: AchievementsConfig = {
   academic: [
-    { label: "1st in BSCS Batch", detail: "PUCIT — CGPA 3.93/4.00" },
+    { label: "1st in BSCS Batch (New Campus)", detail: "PUCIT — CGPA 3.93/4.00" },
     { label: "98.5% in FSc (Pre-Medical)", detail: "1083/1100, among the top 5 in class" },
     { label: "2nd position in district", detail: "Matriculation — 1080/1100 (98.2%)" },
   ],
