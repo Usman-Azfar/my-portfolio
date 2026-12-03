@@ -1,0 +1,9 @@
+# Keep documents and images byte-for-byte on every platform. Without this, Git can
+# mistake some PDFs for text and convert their line endings on Windows checkouts.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.zip binary
