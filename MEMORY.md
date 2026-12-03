@@ -59,5 +59,9 @@ explicitly *not* a generic dev portfolio. Key constraints from that brief:
   narrow (journal only) so the rest of the site stays a static, dependency-free build.
 - Single-admin-UID rule in `firestore.rules` rather than a role/claims system — appropriate for
   a single-owner portfolio, would need revisiting if multi-user editing is ever needed.
+- Academic rank wording (2026-12-03): the BSCS batch rank is always written with "(New Campus)",
+  e.g. "1st in Batch (New Campus)", and the "University Gold Medal expected" claim was removed.
+  Keep `src/config/site.ts` and the CV (`Usman_Azfar_CV_Updated.docx`, exported to
+  `public/documents/Usman_Azfar_CV.pdf`) consistent with this.
 - Content vs. types split (`config/site.ts` vs `types/index.ts`) is deliberate, per the comment
   in `types/index.ts` — preserve this separation when extending the content model.
