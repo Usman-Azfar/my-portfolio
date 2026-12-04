@@ -709,7 +709,7 @@ export const publications: PublicationEntry[] = [
       "Deployment Validation",
     ],
     links: [
-      { label: "Author preprint, updated Nov 2026 (PDF)", href: "/documents/research/HelmX_IEEE_Sensors_Preprint.pdf" },
+      { label: "Author preprint, updated Nov 2026 (PDF)", href: "/documents/research/HelmX_Deployment_Fidelity_Preprint.pdf" },
       { label: "Research artifacts (Zenodo v1.1.0)", href: "https://doi.org/10.5281/zenodo.23770989" },
       { label: "Source code", href: "https://github.com/Usman-Azfar/HelmX-AI-Powered-Smart-Helmet/tree/crash-detection" },
     ],
