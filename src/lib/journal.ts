@@ -8,7 +8,18 @@ function filterByExperience(items: JournalEntryData[], experienceId?: string) {
   return experienceId ? items.filter((entry) => entry.experienceId === experienceId) : items;
 }
 
-export function useJournalEntries(experienceId?: string) {
+// Firestore entries are added to the entries kept in site config rather than replacing them,
+// so the journal never shrinks to whatever happens to be in the database. A Firestore entry
+// with the same id overrides the local one.
+function mergeWithLocal(remote: JournalEntryData[]) {
+  const byId = new Map(engineeringJournal.map((entry) => [entry.id, entry]));
+  for (const entry of remote) byId.set(entry.id, entry);
+  return [...byId.values()].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// The public site merges Firestore entries with the local ones. The /admin editor passes
+// includeLocal: false so it lists only documents it can actually update or delete.
+export function useJournalEntries(experienceId?: string, { includeLocal = true }: { includeLocal?: boolean } = {}) {
   const [entries, setEntries] = useState<JournalEntryData[]>(() =>
     filterByExperience(engineeringJournal, experienceId)
   );
@@ -25,11 +36,11 @@ export function useJournalEntries(experienceId?: string) {
           experienceId: "infotech",
           ...item.data(),
         }) as JournalEntryData);
-        setEntries(filterByExperience(items, experienceId));
+        setEntries(filterByExperience(includeLocal ? mergeWithLocal(items) : items, experienceId));
       },
       () => setEntries(filterByExperience(engineeringJournal, experienceId))
     );
-  }, [experienceId]);
+  }, [experienceId, includeLocal]);
 
   return entries;
 }

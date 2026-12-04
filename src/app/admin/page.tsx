@@ -77,7 +77,7 @@ function Field({
 }
 
 export default function AdminPage() {
-  const entries = useJournalEntries();
+  const entries = useJournalEntries(undefined, { includeLocal: false });
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(!auth);
   const [email, setEmail] = useState("");
