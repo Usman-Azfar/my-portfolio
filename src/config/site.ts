@@ -336,6 +336,63 @@ export const experience: ExperienceEntry[] = [
 // ============================================================================
 export const engineeringJournal: JournalEntryData[] = [
   {
+    id: "journal-2026-11-13",
+    experienceId: "infotech",
+    date: "2026-11-13",
+    title: "Client Onboarding Validation (National ID (Fayda) Integration)",
+    category: "Marlin ESX (Ethiopia)",
+    context:
+      "Make sure the documentation and configuration reference matched the code, and confirm that the combined database script would run cleanly on the QA database before committing it.",
+    problem:
+      "The configuration reference had drifted from the settings in code and in the properties file. The QA database is shared and its state wasn't known, so a failed or partial script run there would have blocked testing.",
+    investigation: "",
+    solution:
+      "I compared every setting in code against the properties file and the reference document and filled the gaps. On the QA database I ran only read-only queries: the script's own pre-run checks, a comparison of QA's tables with development's, and a check that the combined script recreates exactly the schema already proven on development.",
+    impact:
+      "All pre-run checks passed on QA without changing anything there, so the script could be committed with confidence. The configuration reference now covers every setting.",
+    learning:
+      "Check a script against the real target environment, read-only, before handing it over. A few queries cost minutes; a failed run on a shared database costs a day.",
+    technologies: ["Oracle SQL", "Java", "Spring Boot", "Technical Documentation"],
+  },
+  {
+    id: "journal-2026-11-12",
+    experienceId: "infotech",
+    date: "2026-11-12",
+    title: "Client Onboarding Validation (National ID (Fayda) Integration)",
+    category: "Marlin ESX (Ethiopia)",
+    context:
+      "Integrate another developer's changes to shared client files with the integration code, fix the issues the merge exposed, and prepare everything QA needs to start testing.",
+    problem:
+      "The update caused a merge conflict in the client save logic and silently dropped a logging setting. Soon after, newly approved clients started showing an empty creation date. The new mapping wrote the Java value, often empty, on every insert and update, so the database default never applied and edits wiped existing dates. Separately, the frontend sent an empty value for \"no beneficiaries\", which the backend didn't treat as \"delete all\". The database changes were also spread across nine scripts written over three weeks.",
+    investigation: "",
+    solution:
+      "I compared the merged files with the previous implementation and restored what the merge lost. I made the creation date database-generated and read-only to the application, and copied the application's original date to the client record at approval, as the business wanted. I handled the empty beneficiary list on the backend because the frontend couldn't change in time. I combined the nine scripts into one ordered QA script with safety checks at the top, and wrote a commit list with a table of every configuration setting and its QA value.",
+    impact:
+      "Creation dates are correct for new clients and can no longer be cleared by an edit. QA received one script and one checklist instead of nine scripts and scattered notes. 290 automated tests and 133 integration tests passed after the merge.",
+    learning:
+      "After merging someone else's change, test the flows it touches, not only the conflict you resolved. The creation date bug was in code that merged cleanly.",
+    technologies: ["Java", "Spring Boot", "JPA/Hibernate", "Oracle SQL", "SVN", "JUnit"],
+  },
+  {
+    id: "journal-2026-11-11",
+    experienceId: "infotech",
+    date: "2026-11-11",
+    title: "Client Onboarding Validation (National ID (Fayda) Integration)",
+    category: "Marlin ESX (Ethiopia)",
+    context:
+      "Review the whole integration from the first day's work, fix real bugs and remove unused code without changing behaviour. Then support a new case found in testing: an online applicant who chose a different ID type, which the broker switches to the national ID before approval.",
+    problem:
+      "After three weeks of incremental changes, some edge cases only showed up when the parts were read together. For example, a verification finishing in its last seconds could be expired by the cleanup job while the log reported success. In the new case, the broker was refused because the verification belonged to the investor's online flow, and the broker needed to verify and save in one step without saving the new ID type first.",
+    investigation: "",
+    solution:
+      "I split the review into three areas (sign-in and cryptography, the verification flow and SQL, and the hooks into existing client saves) and checked each finding against the code and the development database before changing anything. I fixed eight bugs, including the cleanup timing, an unsaved outcome being logged as a success, personal data not being cleared on expired records, and an update endpoint that let one person hold two accounts of the same kind. For the broker case, a broker's verification of an online applicant is now stored as a broker-owned result, and one save writes the new ID type, the verified identity data and the duplicate-protection link together. I then wrote a single change history listing every new and modified file in order.",
+    impact:
+      "289 automated tests and 133 integration tests against the development database passed, and the original behaviour was confirmed unchanged. Brokers can now complete onboarding for applicants who started with another ID type.",
+    learning:
+      "Verify every review finding before fixing it. Several \"issues\" turned out to be deliberate configuration choices, and changing them would have broken agreed behaviour.",
+    technologies: ["Java", "Spring Boot", "Spring Transactions", "JDBC", "Oracle SQL", "JUnit", "H2"],
+  },
+  {
     id: "journal-2026-11-10",
     experienceId: "infotech",
     date: "2026-11-10",
