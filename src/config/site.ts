@@ -336,6 +336,81 @@ export const experience: ExperienceEntry[] = [
 // ============================================================================
 export const engineeringJournal: JournalEntryData[] = [
   {
+    id: "journal-2026-11-27",
+    experienceId: "infotech",
+    date: "2026-11-27",
+    title: "Client Onboarding Validation (National ID (Fayda) Integration)",
+    category: "Marlin ESX (Ethiopia)",
+    context:
+      "Find out why every verification on the QA server failed with \"Fayda unreachable\" while the same flow worked from the development machine, and fix it so the fix can be repeated in production.",
+    problem:
+      "The provider's pages loaded from the QA server's command line, so the network looked fine. The backend's log only said the TLS handshake failed, without the underlying reason. The network to the provider was also intermittently timing out, which hid the real cause. Codes are single-use, so each test needed a fresh login.",
+    investigation: "",
+    solution:
+      "I narrowed the cause step by step: which Java the server process actually ran, and whether that Java's trust store contained the provider's root certificate. The server's Java was an older build whose built-in trust list predated the provider's newer root certificate, while command-line tools used the operating system's up-to-date list. I proved it on the development machine by removing that root from a copy of the trust store, which reproduced the exact failure. The fix was to run the server on the operating system's maintained OpenJDK 8 build and add the root to the system trust anchors, keeping the same Java version. I then wrote a production runbook: the problem, the root cause, the proof, step-by-step fix and verification, and rollback.",
+    impact:
+      "Verification worked end to end on QA, with no code change and no Java version upgrade. Production now has a tested runbook instead of a repeat investigation.",
+    learning:
+      "\"Reachable from the command line\" doesn't mean \"reachable from the application\". Different tools on the same server can trust different certificate lists.",
+    technologies: ["Java (JSSE, keytool)", "OpenJDK", "TLS/PKI", "OpenSSL", "Red Hat Enterprise Linux", "Apache Tomcat"],
+  },
+  {
+    id: "journal-2026-11-24",
+    experienceId: "infotech",
+    date: "2026-11-24",
+    title: "Client Onboarding Validation (National ID (Fayda) Integration)",
+    category: "Marlin ESX (Ethiopia)",
+    context:
+      "Build the deployable package for QA, analyse QA's server logs, and over the next two days help with the callback page not loading and a final configuration check.",
+    problem:
+      "The logs QA sent showed an error that the new code no longer produces, so they couldn't be explained by the latest build. The callback page failure could have several causes on the tester's machine, the frontend or the provider's side, and I couldn't see their screen.",
+    investigation: "",
+    solution:
+      "I built the package offline and checked that it contained the new startup check and the correct settings. From the log dates and messages I showed the server was still running the old build, and gave QA the steps to replace it, including removing the old unpacked folder. For the callback page, I listed the likely causes in order with what QA should look at for each. I also checked which scripts QA had run, warning them that the rollback scripts in the same folder would undo the schema.",
+    impact: "QA deployed the correct build and finished their configuration, ready for end-to-end testing.",
+    learning:
+      "Read the log for its timestamp and exact message before its meaning. A log from an old build looks like a bug in the new one.",
+    technologies: ["Java", "Maven", "Apache Tomcat", "Linux", "Oracle SQL"],
+  },
+  {
+    id: "journal-2026-11-23",
+    experienceId: "infotech",
+    date: "2026-11-23",
+    title: "Client Onboarding Validation (National ID (Fayda) Integration)",
+    category: "Marlin ESX (Ethiopia)",
+    context:
+      "Change the startup behaviour so that a national ID problem disables only that feature, with a clear message, while the rest of the platform keeps working. Also load the private key from the application configuration instead of an environment variable, and add a switch that lets brokers save clients without verification.",
+    problem:
+      "Every part of the platform that touched the feature had to keep working with the feature off: client saves, approvals, sign-up, login and reports. The status shown to users had to stay meaningful during an outage, and the switch could weaken the verification guarantee if it applied to the wrong people.",
+    investigation: "",
+    solution:
+      "I replaced the fail-fast check with a startup check that logs one clear line explaining what's wrong. When the check fails, the feature's endpoints return a \"temporarily unavailable\" error in the same format as other errors, and the rest of the platform runs as if the feature were switched off. After discussing it with the team, I kept the \"Pending\" status during an outage so users can simply try again later. The new switch applies only to broker saves, records the client as unverified, and leaves the investor's own flow unchanged. I updated the configuration reference and the commit and QA guides, and confirmed that none of the changes needed new SQL.",
+    impact:
+      "A configuration mistake can no longer take the platform down. 303 automated tests passed, run twice. QA can copy the committed properties file as it is.",
+    learning:
+      "Failing fast is right for a core dependency and wrong for an optional feature. Decide how far a failure should spread before deciding when to detect it.",
+    technologies: ["Java", "Spring Boot (conditional configuration)", "Spring MVC", "JOSE/JWK", "JUnit"],
+  },
+  {
+    id: "journal-2026-11-19",
+    experienceId: "infotech",
+    date: "2026-11-19",
+    title: "Client Onboarding Validation (National ID (Fayda) Integration)",
+    category: "Marlin ESX (Ethiopia)",
+    context:
+      "Help QA bring the integration up on their server, from the first failed API call to a working configuration.",
+    problem:
+      "QA's first call returned \"405 Method Not Allowed\", which pointed away from the real cause. After they added the configuration, the whole application stopped starting, not only the national ID feature. QA also wasn't sure why the identity provider's response came back to a local frontend address instead of the server.",
+    investigation: "",
+    solution:
+      "I traced the 405: QA's properties file had no integration settings, so the endpoints were never created and the framework's static-file handler answered instead. I gave QA one complete configuration block and the steps to set the private key on Windows and, the next day, on their Linux server. For the startup failure, I confirmed read-only that the database was ready and found that the private key wasn't visible to the server process. A deliberate fail-fast startup check was then stopping everything. I also explained the redirect flow: the identity provider sends the browser back to the registered callback address, so the frontend must run at that address.",
+    impact:
+      "QA understood each failure and had a working configuration. The startup failure also showed that a configuration problem in one feature shouldn't take down the whole product, which led to the next change.",
+    learning:
+      "An unhelpful error code usually means the request never reached your code. Check that the component exists before debugging what it does.",
+    technologies: ["Java", "Spring Boot", "Apache Tomcat", "Linux", "OpenID Connect", "Oracle SQL"],
+  },
+  {
     id: "journal-2026-11-13",
     experienceId: "infotech",
     date: "2026-11-13",
