@@ -336,6 +336,25 @@ export const experience: ExperienceEntry[] = [
 // ============================================================================
 export const engineeringJournal: JournalEntryData[] = [
   {
+    id: "journal-2026-12-02",
+    experienceId: "infotech",
+    date: "2026-12-02",
+    title: "Client Onboarding Validation (National ID (Fayda) Integration)",
+    category: "Marlin ESX (Ethiopia)",
+    context:
+      "Find out why the \"unreachable\" error came back on QA after another project was run on the same server, and make the fix permanent. (On 30 Nov I had also diagnosed an error on the provider's own login page as a partner-configuration problem on their side.)",
+    problem:
+      "The certificates hadn't changed, although the provider's certificate chain had been updated in the meantime. The real cause was that the server's application server didn't choose its own Java: it followed the system-wide default, and the other project had switched that default back to the old Java.",
+    investigation: "",
+    solution:
+      "I confirmed from the running process which Java it was using, then pinned this application server to the maintained OpenJDK 8 in its own startup settings file. I used a version-independent path, so routine security updates of the JDK don't break it and other projects on the server aren't affected. I added this step to the production runbook, with the reasons and the remaining risks, and explained the incident to the team in plain language.",
+    impact:
+      "The flow works again, and switching projects on the shared server can no longer bring the error back. The production runbook now covers both the trust store and the Java selection.",
+    learning:
+      "A fix that depends on a shared, system-wide default isn't finished. Pin the dependency where only your application reads it.",
+    technologies: ["Java", "OpenJDK", "Apache Tomcat", "Red Hat Enterprise Linux", "TLS/PKI"],
+  },
+  {
     id: "journal-2026-11-27",
     experienceId: "infotech",
     date: "2026-11-27",
