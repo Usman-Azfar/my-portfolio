@@ -657,7 +657,7 @@ export const research: ResearchConfig = {
     id: "helmx",
     title: "HelmX — Multimodal AI Smart Helmet for Road Safety",
     summary:
-      "HelmX is my bachelor's thesis, which received the highest evaluation in its cohort (59/60 among 15–20 projects): a smart-helmet research system spanning crash detection, driver drowsiness monitoring, Raspberry Pi edge computing, voice assistance, and connected safety workflows. Its hybrid crash detector — a Conv1D autoencoder with a supervised classifier over inertial-sensor windows — reaches ROC-AUC ~0.95 on held-out data and runs as an ~82 KB INT8 model on real Raspberry Pi hardware. The deployment study behind it has been submitted to IEEE Sensors Journal.",
+      "HelmX is my bachelor's thesis, which received the highest evaluation in its cohort (59/60 among 15–20 projects): a smart-helmet research system spanning crash detection, driver drowsiness monitoring, Raspberry Pi edge computing, voice assistance, and connected safety workflows. Its hybrid crash detector — a Conv1D autoencoder with a supervised classifier over inertial-sensor windows — reaches ROC-AUC ~0.95 on held-out data and runs as an ~82 KB INT8 model on real Raspberry Pi hardware. The deployment study behind it is available as an author preprint.",
     metrics: [
       { value: "~0.95", label: "Crash classifier ROC-AUC (held-out)" },
       { value: "~82 KB", label: "INT8 model on Raspberry Pi 4" },
@@ -675,7 +675,7 @@ export const research: ResearchConfig = {
     experiments:
       "The crash model is evaluated on held-out windows and recording sessions, with multi-seed results, event-level alert rates, and additional out-of-distribution two-wheeler datasets used to probe generalization. Drowsiness work uses subject-disjoint development rotations and validation-only selection, then assesses causal video replay, event sensitivity, false alerts per hour, unavailable time, and time to first alert inside labeled clips. Clip-start timing is not treated as physiological drowsiness onset.",
     results:
-      "For the crash subsystem, the supplied report records 0.95 ROC-AUC and 0.54 PR-AUC for the classifier on its held-out test split; across five seeds it reports 0.951 ± 0.011 ROC-AUC and 0.317 ± 0.058 F1. External evaluations also exposed transfer limits, including 4–14 false alerts per hour on an external scooter dataset and 0.35 classifier ROC-AUC on unseen DaRUS crashes. On a Raspberry Pi 4, the ~82 KB INT8 model ran through a 180-minute live soak with no sensor failures and no processing deadline misses, and the deployed pipeline agreed with its offline reference on 99.65% of 5,437 held-out decisions (90.21% on crash-like windows), as reported in the IEEE Sensors Journal submission. These are subsystem- and dataset-specific results, not a performance claim for the complete helmet. The drowsiness track remains exploratory and has no confirmatory performance claim.",
+      "For the crash subsystem, the supplied report records 0.95 ROC-AUC and 0.54 PR-AUC for the classifier on its held-out test split; across five seeds it reports 0.951 ± 0.011 ROC-AUC and 0.317 ± 0.058 F1. External evaluations also exposed transfer limits, including 4–14 false alerts per hour on an external scooter dataset and 0.35 classifier ROC-AUC on unseen DaRUS crashes. On a Raspberry Pi 4, the ~82 KB INT8 model ran through a 180-minute live soak with no sensor failures and no processing deadline misses, and the deployed pipeline agreed with its offline reference on 99.65% of 5,437 held-out decisions (90.21% on crash-like windows), as reported in the deployment-study preprint. These are subsystem- and dataset-specific results, not a performance claim for the complete helmet. The drowsiness track remains exploratory and has no confirmatory performance claim.",
     limitations:
       "Crash data is limited and includes staged maneuvers and simulations; the supervised crash classifier has shown poor generalization to some unseen crash types, and false-alert rates rise on external two-wheeler data. Drowsiness datasets have limited diversity and clip-level labels do not identify event onset. The October 2026 Pi inventory is a configuration snapshot, not end-to-end validation, and does not confirm every sensor, voice, camera, or communication path. HelmX is a research prototype, not a certified safety device.",
     futureWork:
@@ -689,11 +689,11 @@ export const research: ResearchConfig = {
 // ============================================================================
 export const publications: PublicationEntry[] = [
   {
-    id: "helmx-sensors-journal",
+    id: "helmx-preprint",
     title: "Sensor-Stream Integrity and Decision Fidelity in Helmet-Mounted IMU Crash Detection",
     authors: "Usman Azfar",
-    status: "Submitted · Nov 2026",
-    venueNote: "Manuscript submitted to IEEE Sensors Journal, November 3, 2026",
+    status: "Preprint · Nov 2026",
+    venueNote: "Author preprint, November 2026",
     abstract:
       "Studies whether a learned crash-detection policy keeps its offline behaviour once it runs continuously on a helmet-mounted IMU and a Raspberry Pi 4. The paper measures class-conditional decision fidelity, temporal validity, and decision-opportunity coverage across sensor acquisition, operating-system scheduling, causal preprocessing, and INT8 quantization, isolates a train/serve feature discrepancy, and checks the procedure against three simple baseline policies. The result is a reproducible method that separates successful sensor communication from temporally valid samples and usable decisions.",
     highlights: [
@@ -714,7 +714,7 @@ export const publications: PublicationEntry[] = [
       { label: "Source code", href: "https://github.com/Usman-Azfar/HelmX-AI-Powered-Smart-Helmet/tree/crash-detection" },
     ],
     statusNote:
-      "Author preprint, submitted for peer review and not yet accepted or published by the journal. The Zenodo DOI identifies the research software and data, not the article.",
+      "Author preprint, not peer reviewed. The Zenodo DOI identifies the research software and data, not the article.",
   },
   {
     id: "helmx-thesis",
