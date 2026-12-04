@@ -336,6 +336,25 @@ export const experience: ExperienceEntry[] = [
 // ============================================================================
 export const engineeringJournal: JournalEntryData[] = [
   {
+    id: "journal-2026-12-03",
+    experienceId: "infotech",
+    date: "2026-12-03",
+    title: "Money Market – Maturity Processing & Client Account Codes",
+    category: "Marlin SML (Malawi)",
+    context:
+      "Made pending termination and partial termination requests mature when their end date passes. Fixed the generator for the next money market account code. Fixed an inv-client update that returned the wrong MM code. Filtered inactive regions out of the regions lookup. Analysed the QA Tomcat log.",
+    problem:
+      "An unapproved termination request blocked maturity. Its reinvestment child could then be approved against a parent that had already matured. The MM code was row count + 1, so codes had gaps and duplicates after deletes, and INV_ACCOUNTS was ignored. Every inv-client update inserted a new account row, while the GET returned the oldest one. QA's Tomcat was started twice, and both copies ran the app's schedulers.",
+    investigation: "",
+    solution:
+      "Matured past-due pending requests with a clear comment for each status, and released their amount back to the outstanding amount. Kept reinvestment children pending, with a clear error if someone tries to approve one. Skipped legacy parents that already have an approved child. Rewrote the code generator: the next number after the highest MM code in either table, skipping any code already used in either table, with each issued code held for its user. Made updates change the existing account row, and made the GET return the latest one. Limited the regions query to active rows. Confirmed on QA that the double start wrote nothing. Tested every change against the dev database inside rolled-back transactions.",
+    impact:
+      "Transactions no longer stay unprocessed because a request was never approved, and outstanding amounts recover correctly. MM codes have no gaps or duplicates. Saved codes come back exactly as sent. Inactive regions are hidden. The QA build was delivered with test notes. Unit tests, 5 maturity integration tests and the account-code checks all passed.",
+    learning:
+      "Testing against the real database inside a rolled-back transaction gives real evidence without leaving any test data behind. Generate identifiers from existing data, not from row counts.",
+    technologies: ["Java", "Spring Boot", "Spring Data JPA", "Hibernate", "Oracle SQL", "JUnit", "Mockito", "Apache Tomcat"],
+  },
+  {
     id: "journal-2026-12-02",
     experienceId: "infotech",
     date: "2026-12-02",
@@ -353,6 +372,25 @@ export const engineeringJournal: JournalEntryData[] = [
     learning:
       "A fix that depends on a shared, system-wide default isn't finished. Pin the dependency where only your application reads it.",
     technologies: ["Java", "OpenJDK", "Apache Tomcat", "Red Hat Enterprise Linux", "TLS/PKI"],
+  },
+  {
+    id: "journal-2026-11-30",
+    experienceId: "infotech",
+    date: "2026-11-30",
+    title: "Money Market – Contract Outstanding Amount & Schedulers",
+    category: "Marlin SML (Malawi)",
+    context:
+      "Compared the new outstanding amount spec with the current code. Prepared questions for the BA and agreed the release rules. Reviewed why the maturity and termination schedulers only process today's transactions. Fixed a second issue with offline drafts on QA.",
+    problem:
+      "The new spec releases principal on rollover and termination, which reversed the rule implemented earlier. The scheduler queries looked like \"<= today\", but a second filter limited them to today only, so a missed day was never processed. Removing that limit would process the old backlog in one go and fail every minute on rows that can never be processed. A second draft for the same broker failed on QA with \"Client Code null already exist\".",
+    investigation: "",
+    solution:
+      "Wrote a match/difference analysis of the spec against the code and 16 questions for the BA. Agreed the plan: an amount counts while the transaction is approved and not matured, terminated or rolled over. Traced the scheduler filters. Sized the backlog on dev and the rows that would keep failing, and proposed an approval-status filter. For the draft issue, compared the unique index on dev and QA. QA had the older two-column version, which treats two drafts of the same broker as duplicates. Gave a drop-and-recreate script that keeps the index name the backend uses to report the error.",
+    impact:
+      "The outstanding amount rules were confirmed before any code was written. Scheduler risks were sized before any change. QA can save multiple drafts per broker, and real client codes are still unique.",
+    learning:
+      "Sort out conflicts in the requirements with the BA before writing code. A query can look like it catches up on missed days while another filter quietly stops it.",
+    technologies: ["Java", "Spring Boot", "Spring Scheduling", "Oracle SQL (function-based indexes)"],
   },
   {
     id: "journal-2026-11-27",
@@ -411,6 +449,25 @@ export const engineeringJournal: JournalEntryData[] = [
     technologies: ["Java", "Spring Boot (conditional configuration)", "Spring MVC", "JOSE/JWK", "JUnit"],
   },
   {
+    id: "journal-2026-11-20",
+    experienceId: "infotech",
+    date: "2026-11-20",
+    title: "Client Onboarding – Existing Client Data Migration",
+    category: "Marlin SML (Malawi)",
+    context:
+      "Checked the client identification values filled by the backfill script. Reviewed the client code rules for MM-only clients and clients with both accounts. Wrote a query to fill missing client codes. Checked which other new features could affect existing clients.",
+    problem:
+      "The backfill had to be proven correct for every client, not just a sample. The backend does not enforce the client code rule when an MM-only client later adds a secondary market account. It depends on what the frontend sends. Older clients were created before several new fields existed.",
+    investigation: "",
+    solution:
+      "Recalculated the identification value for all 1,238 dev clients from each client's own contact details and compared it with what was stored. Confirmed the script also fits QA. Mapped the client code behaviour for each account combination against dev data. Wrote an Oracle MERGE that fills empty client codes from the SM or MM account code. Found two wider gaps: old clients have no opened or submission date, so editing one would set today's date, and most old clients have no SM/MM market flag, which hides them from the new market filter. Confirmed both gaps can be fixed with scripts, without code changes.",
+    impact:
+      "All 1,238 values matched, with no client getting another client's ID. Two data problems that would have affected about 19,500 QA clients were found before release, with a clear plan to fix them.",
+    learning:
+      "A new feature also has to be checked against existing data, not only new records. The riskiest bugs come from fields that never existed for old records.",
+    technologies: ["Oracle SQL (MERGE)", "Java", "Spring Boot"],
+  },
+  {
     id: "journal-2026-11-19",
     experienceId: "infotech",
     date: "2026-11-19",
@@ -428,6 +485,44 @@ export const engineeringJournal: JournalEntryData[] = [
     learning:
       "An unhelpful error code usually means the request never reached your code. Check that the component exists before debugging what it does.",
     technologies: ["Java", "Spring Boot", "Apache Tomcat", "Linux", "OpenID Connect", "Oracle SQL"],
+  },
+  {
+    id: "journal-2026-11-18",
+    experienceId: "infotech",
+    date: "2026-11-18",
+    title: "Broker Application Setup",
+    category: "Marlin SML (Malawi)",
+    context:
+      "Documented the hard-coded terms & conditions document types in the save API. Prepared a clean commit of the recent changes.",
+    problem:
+      "Document type IDs 1001 and 1002 are hard-coded and deliberately missing from the document types table. A future developer could easily reuse them by mistake. The working folder also had build output, IDE files, crash logs and generated web-service classes that showed as changed but didn't belong to this work.",
+    investigation: "",
+    solution:
+      "Added a detailed comment above the save API: what each ID means, why it is hard-coded, how a document is identified, and which endpoints return it. Compared file timestamps against the start of the work to confirm exactly which source files were changed. Separated those from unrelated changes and from the test files the team wanted left out.",
+    impact:
+      "The commit had exactly the 9 changed source files and the 2 new ones, with nothing missing and nothing unrelated. Integration tests were kept out of the commit as the team wanted.",
+    learning:
+      "A hard-coded value needs a comment that explains why it exists and what must never be done with it. Without git, file timestamps are a reliable way to reconstruct what changed.",
+    technologies: ["Java", "Spring Boot", "Maven"],
+  },
+  {
+    id: "journal-2026-11-17",
+    experienceId: "infotech",
+    date: "2026-11-17",
+    title: "Client Onboarding & Money Market Contracts",
+    category: "Marlin SML (Malawi)",
+    context:
+      "Found why offline clients could not be saved as drafts on QA. Fixed how a money market contract's outstanding amount treats finished transactions. Reviewed date handling in the money market code for a server running in Malawi. Added separate money market and secondary market terms & conditions PDFs for each broker.",
+    problem:
+      "Draft saves worked on dev but returned a 500 on QA, and the payload gave no hint why. In the outstanding amount, transactions that were rolled over or partly terminated were counted twice. Two maturity-notification queries used the database clock, which on dev was stuck in July. So they matched the wrong transactions. The broker documents table has no market column, so it couldn't tell the two PDFs apart.",
+    investigation: "",
+    solution:
+      "Compared the QA and dev schemas and found a NOT NULL constraint on CLIENT_CODE that exists only on QA. Gave a schema change that works on any environment. Changed the outstanding query so that finished transactions keep their consumed amount. Switched the notification queries from SYSDATE to CURRENT_DATE. Stored the two PDFs as new document types (1001 and 1002), saved and read through the existing application-setups APIs, plus one GET endpoint that returns both. Started my own instance on a separate port so the team's running app was not touched, and tested end to end through the HTTP API.",
+    impact:
+      "QA can save offline drafts. Contract outstanding amounts no longer count rolled-over and partly terminated amounts twice. Notifications match the right maturities. Brokers can upload terms & conditions per market without a database change. All 10 end-to-end checks and 27 unit tests passed.",
+    learning:
+      "When something works on dev and fails on QA, compare the schemas before reading the code. Existing columns, used carefully, can avoid a table change.",
+    technologies: ["Java", "Spring Boot", "Spring Data JPA", "Oracle SQL", "JUnit", "REST APIs"],
   },
   {
     id: "journal-2026-11-13",
