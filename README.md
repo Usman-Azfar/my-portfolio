@@ -47,6 +47,8 @@ This is the source code for my personal portfolio. It's built as a research and 
 - **Live engineering journal** synced from Cloud Firestore in real time, with a fallback to local data so the site never depends on the backend
 - **Private admin editor** at `/admin`, protected by Firebase Authentication and Firestore Security Rules
 - **SEO-ready**, with metadata, Open Graph tags, a sitemap and `robots.txt`
+- **Visitor analytics** with Vercel Web Analytics, loaded once in the root layout
+- **Visitor analytics** with Vercel Web Analytics, loaded once in the root layout
 
 ## Tech stack
 
@@ -57,7 +59,7 @@ This is the source code for my personal portfolio. It's built as a research and 
 | Motion & 3D | Framer Motion, Three.js, React Three Fiber, Drei |
 | Backend (optional) | Firebase Authentication, Cloud Firestore |
 | Tooling | ESLint 9 |
-| Hosting | Vercel |
+| Hosting & analytics | Vercel, Vercel Web Analytics |
 
 ## Project structure
 
