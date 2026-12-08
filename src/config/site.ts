@@ -903,7 +903,7 @@ export const research: ResearchConfig = {
     id: "helmx",
     title: "HelmX — Multimodal AI Smart Helmet for Road Safety",
     summary:
-      "HelmX is my bachelor's thesis, which received the highest evaluation in its cohort (59/60 among 15–20 projects): a smart-helmet research system spanning crash detection, driver drowsiness monitoring, Raspberry Pi edge computing, voice assistance, and connected safety workflows. Its hybrid crash detector — a Conv1D autoencoder with a supervised classifier over inertial-sensor windows — reaches ROC-AUC ~0.95 on held-out data and runs as an ~82 KB INT8 model on real Raspberry Pi hardware. The deployment study behind it is available as an author preprint.",
+      "HelmX is my bachelor's thesis, which received the highest evaluation in its cohort (59/60 among 15–20 projects): a smart-helmet research system spanning crash detection, driver drowsiness monitoring, Raspberry Pi edge computing, voice assistance, and connected safety workflows. Its hybrid crash detector — a Conv1D autoencoder with a supervised classifier over inertial-sensor windows — reaches ROC-AUC ~0.95 on held-out data and runs as an ~82 KB INT8 model on real Raspberry Pi hardware. Its deployment study and a cross-shift robustness study are available as author preprints.",
     metrics: [
       { value: "~0.95", label: "Crash classifier ROC-AUC (held-out)" },
       { value: "~82 KB", label: "INT8 model on Raspberry Pi 4" },
@@ -934,6 +934,34 @@ export const research: ResearchConfig = {
 // PUBLICATIONS
 // ============================================================================
 export const publications: PublicationEntry[] = [
+  {
+    id: "helmx-shift-preprint",
+    title:
+      "What Shifts Matters: Supervised, Normal-Only and Hybrid Motorcycle Crash Detectors Under Source, Vehicle, Crash-Type and Riding-Domain Shift",
+    authors: "Usman Azfar",
+    status: "Preprint · Dec 2026",
+    venueNote: "Author preprint, December 2026",
+    abstract:
+      "Asks whether the robustness of a motorcycle crash detector depends on what changes between training and deployment. A supervised classifier, a normal-only reconstruction model and a jointly trained hybrid, sharing one convolutional backbone, are compared over five training seeds under pre-registered protocols: in distribution, with each of five training sources held out in turn, on an independent e-scooter dataset, across five session splits and under fifteen sensor corruptions. The supervised model leads in distribution and on unseen crash types but falls below chance on an unseen crash source or vehicle, where reconstruction holds; no learned detector generalises to unseen real road driving, where supervised alert thresholds silently reach 45–64% false positives. A training-free peak-angular-rate rule has the best worst case over all seven regimes, and mounting rotation, not sensor range, is the main sensor risk.",
+    highlights: [
+      { value: "0.970", label: "Supervised ROC-AUC in distribution" },
+      { value: "0.321", label: "Supervised ROC-AUC on an unseen crash source (reconstruction 0.894)" },
+      { value: "45–64%", label: "False-positive rate of supervised thresholds on unseen road driving" },
+    ],
+    researchArea: [
+      "Distribution Shift",
+      "Anomaly Detection",
+      "Crash Detection",
+      "Inertial Sensing",
+      "Robustness Evaluation",
+    ],
+    links: [
+      { label: "Author preprint, Dec 2026 (PDF)", href: "/documents/research/HelmX_What_Shifts_Matters_Preprint.pdf" },
+      { label: "Source code", href: "https://github.com/Usman-Azfar/HelmX-AI-Powered-Smart-Helmet/tree/crash-detection" },
+    ],
+    statusNote:
+      "Author preprint, not peer reviewed. Protocols, scripts and per-window scores are to be released in version 1.2.0 of the HelmX Zenodo record.",
+  },
   {
     id: "helmx-preprint",
     title: "Predicting Decision Coverage and Measuring Decision Fidelity in an Embedded Helmet-Mounted Crash-Detection Pipeline",
