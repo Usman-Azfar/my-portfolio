@@ -936,12 +936,12 @@ export const research: ResearchConfig = {
 export const publications: PublicationEntry[] = [
   {
     id: "helmx-preprint",
-    title: "Sensor-Stream Integrity and Decision Fidelity in Helmet-Mounted IMU Crash Detection",
+    title: "Predicting Decision Coverage and Measuring Decision Fidelity in an Embedded Helmet-Mounted Crash-Detection Pipeline",
     authors: "Usman Azfar",
     status: "Preprint · Nov 2026",
     venueNote: "Author preprint, November 2026",
     abstract:
-      "Studies whether a learned crash-detection policy keeps its offline behaviour once it runs continuously on a helmet-mounted IMU and a Raspberry Pi 4. The paper measures class-conditional decision fidelity, temporal validity, and decision-opportunity coverage across sensor acquisition, operating-system scheduling, causal preprocessing, and INT8 quantization, isolates a train/serve feature discrepancy, and checks the procedure against three simple baseline policies. The result is a reproducible method that separates successful sensor communication from temporally valid samples and usable decisions.",
+      "Asks whether an offline-trained crash-detection policy still makes the decisions it was evaluated on once it runs continuously on a helmet-mounted IMU and a Raspberry Pi 4. The paper defines decision coverage, the share of decision opportunities a guard-and-buffer pipeline actually scores, and predicts it from the timing-gap rate with a renewal model that has no fitted parameter, tested on 51 archived runs, five other window settings and a cross-platform timing replication. It measures class-conditional decision fidelity across causal preprocessing and INT8 quantization, replicates the analysis across ten retrained models, and reports a training-data unit defect that the replication exposed.",
     highlights: [
       { value: "267,891", label: "Error-free I²C reads in a 90-min run" },
       { value: "99.65%", label: "Overall decision agreement (90.21% on crash-like windows)" },
@@ -949,14 +949,13 @@ export const publications: PublicationEntry[] = [
     ],
     researchArea: [
       "Inertial Sensing",
-      "Sensor-Stream Integrity",
+      "Decision Coverage",
       "Decision Fidelity",
       "Edge AI",
       "Deployment Validation",
     ],
     links: [
-      { label: "Author preprint, updated Nov 2026 (PDF)", href: "/documents/research/HelmX_Deployment_Fidelity_Preprint.pdf" },
-      { label: "Research artifacts (Zenodo v1.1.0)", href: "https://doi.org/10.5281/zenodo.23770989" },
+      { label: "Author preprint, updated Dec 2026 (PDF)", href: "/documents/research/HelmX_Deployment_Fidelity_Preprint.pdf" },      { label: "Research artifacts (Zenodo v1.1.0)", href: "https://doi.org/10.5281/zenodo.23770989" },
       { label: "Source code", href: "https://github.com/Usman-Azfar/HelmX-AI-Powered-Smart-Helmet/tree/crash-detection" },
     ],
     statusNote:
