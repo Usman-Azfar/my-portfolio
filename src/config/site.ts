@@ -1161,7 +1161,7 @@ export const projects: ProjectEntry[] = [
       "Intake (Python, FastAPI): a WhatsApp webhook with signature verification. It extracts amounts, parties and dates from Urdu, Roman Urdu, Punjabi and English, and abstains when a field is ambiguous. Original evidence is stored write-once.",
       "Verification (Python): an evidence graph with origin rules. Three messages from the owner about the same fact count as one source, not three. When it needs more information, it asks the owner the question most likely to change the decision.",
       "Ledger (Java 21): double-entry books where invalid states can't be represented. Owners get party, daily and summary reports on WhatsApp.",
-      "Synthetic benchmark (real-world pilot pending): no false claims recorded on 1,350 held-out test timelines, against 8.4% for the same engine without independence modelling",
+      "Synthetic benchmark (real-world pilot pending): across 1,350 held-out synthetic shop timelines, Hisaab posted none of the false claims to the ledger (0% false acceptance), against 8.4% for the same engine when repeated messages count as independent evidence. The cost of this caution is that some true entries stay provisional until more evidence arrives.",
       "Synthetic benchmark: 39% fewer questions to the owner, with no loss of correct entries",
       "Every reported number is tied to a saved run record and re-checked in CI",
       "Research: InformalFinBench, a benchmark of informal-business transactions with conflicting, duplicated and adversarial evidence. A manuscript is in preparation.",
@@ -1454,7 +1454,7 @@ export const about: AboutConfig = {
   whatIBuild:
     "Production backend systems for financial infrastructure, AI-powered automation platforms, and edge AI systems like HelmX—where success isn’t just about model accuracy, but about making intelligence reliable, efficient, and deployable in the real world, even on a tiny footprint.",
   whatIResearch:
-    "Trustworthy AI for high-consequence, edge-deployed systems—building models that remain robust under uncertainty, operate within tight compute and energy budgets, and perform reliably in the complexity of the real world rather than only on clean benchmark data.",
+    "Trustworthy and dependable AI for safety-critical, edge-deployed systems—building models that remain robust under uncertainty, operate within tight compute and energy budgets, and perform reliably in the complexity of the real world rather than only on clean benchmark data.",
   whyICare:
     "I have seen how deeply people depend on systems they often have little control over—and how quickly things can fall apart when those systems aren’t designed for their reality. I want to build technology that is practical, resilient, and accessible, especially in the places where reliable systems can make the greatest difference.",
   beyondTechnology:
@@ -1462,7 +1462,7 @@ export const about: AboutConfig = {
   interests: ["Travelling", "Exploring new places and cultures", "Sports", "Cooking"],
   currently: {
     building: "Production backend systems at InfoTech Group, alongside Aetarix—an early-stage software and AI automation venture I co-founded.",
-    researching: "Trustworthy AI for high-consequence, edge-deployed systems, extending my HelmX thesis work into the broader challenge of reliable AI in the real world.",
+    researching: "Trustworthy and dependable AI for safety-critical, edge-deployed systems, extending my HelmX thesis work into the broader challenge of reliable AI in the real world.",
   },
 };
 
