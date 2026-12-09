@@ -1247,7 +1247,7 @@ export const projects: ProjectEntry[] = [
   {
     id: "moneymate",
     slug: "moneymate-android",
-    title: "MoneyMate — Personal Finance Tracker",
+    title: "MoneyMate — AI-Powered Android Personal Finance App",
     description:
       "A native Android finance app for income, expenses, budgets, and payable or receivable debt, with offline-first Firestore sync, voice-assisted entry, reports, and an app lock.",
     problem:
