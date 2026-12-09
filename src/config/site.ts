@@ -1471,7 +1471,7 @@ export const about: AboutConfig = {
 // ============================================================================
 export const social: SocialConfig = {
   github: "https://github.com/Usman-Azfar",
-  linkedin: "https://www.linkedin.com/in/usman-azfar-75867a20b",
+  linkedin: "https://www.linkedin.com/in/usman-azfar",
   email: person.email,
   cv: person.resumeUrl,
 };
