@@ -1419,7 +1419,7 @@ export const achievements: AchievementsConfig = {
     { label: "2nd position in district", detail: "Matriculation — 1080/1100 (98.2%)" },
   ],
   competitive: [
-    { label: "101st of 33,038 Nationwide", detail: "HEC National Skills Competency Test — scored 80/100 (99.6th percentile, top 0.4% of candidates); third-highest score among University of the Punjab candidates", documentUrl: "/documents/NSCT_cropped.pdf" },
+    { label: "101st of 33,038 Nationwide", detail: "HEC National Skills Competency Test — scored 80/100 (99.6th percentile, top 0.4% of candidates in Pakistan); third-highest score among University of the Punjab candidates", documentUrl: "/documents/NSCT_cropped.pdf" },
     { label: "Top 50 of 15,000", detail: "NSTC-17 Qualifier", documentUrl: "/documents/Stem-ezremove.png" },
     { label: "30th of 208 Teams", detail: "ICPC Regional Programming Contest — Round 1", documentUrl: "/documents/ICPC_2024_Scoreboard.pdf#page=2" },
     { label: "Runner-up", detail: "COMSATS Technoverse'24 Coding Spree Competition", documentUrl: "/documents/Comsats.jpeg" },
