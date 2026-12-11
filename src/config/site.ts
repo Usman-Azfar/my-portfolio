@@ -957,10 +957,11 @@ export const publications: PublicationEntry[] = [
     ],
     links: [
       { label: "Author preprint, Dec 2026 (PDF)", href: "/documents/research/HelmX_What_Shifts_Matters_Preprint.pdf" },
+      { label: "Research artifacts (Zenodo v1.0.0)", href: "https://doi.org/10.5281/zenodo.25092670" },
       { label: "Source code", href: "https://github.com/Usman-Azfar/HelmX-AI-Powered-Smart-Helmet/tree/crash-detection" },
     ],
     statusNote:
-      "Author preprint, not peer reviewed. Protocols, scripts and per-window scores are to be released in version 1.2.0 of the HelmX Zenodo record.",
+      "Author preprint, not peer reviewed. Protocols, scripts and per-window scores are archived in a stand-alone Zenodo record; the DOI identifies the research software and data, not the article.",
   },
   {
     id: "helmx-preprint",
@@ -983,7 +984,8 @@ export const publications: PublicationEntry[] = [
       "Deployment Validation",
     ],
     links: [
-      { label: "Author preprint, updated Dec 2026 (PDF)", href: "/documents/research/HelmX_Deployment_Fidelity_Preprint.pdf" },      { label: "Research artifacts (Zenodo v1.1.0)", href: "https://doi.org/10.5281/zenodo.23770989" },
+      { label: "Author preprint, updated Dec 2026 (PDF)", href: "/documents/research/HelmX_Deployment_Fidelity_Preprint.pdf" },
+      { label: "Research artifacts (Zenodo v1.2.0)", href: "https://doi.org/10.5281/zenodo.25091405" },
       { label: "Source code", href: "https://github.com/Usman-Azfar/HelmX-AI-Powered-Smart-Helmet/tree/crash-detection" },
     ],
     statusNote:
