@@ -1111,7 +1111,7 @@ export const projects: ProjectEntry[] = [
     slug: "rust-reference-open-source-contribution",
     title: "The Rust Reference — Open-Source Contribution",
     description:
-      "Fixed an inaccuracy in The Rust Reference, the official specification-style documentation of the Rust language maintained by the Rust project. The section on the boolean type claimed that all primitive types implement Clone, Copy, Sized, Send and Sync, which is not true. The pull request resolves the reported issue and is in review with the maintainers.",
+      "Fixed an inaccuracy in The Rust Reference, the official specification-style documentation of the Rust language maintained by the Rust project. The section on the boolean type claimed that all primitive types implement Clone, Copy, Sized, Send and Sync, which is not true. The pull request resolves the reported issue; a maintainer has reviewed it, the review suggestion is applied, and it is awaiting merge.",
     problem:
       "The rule r[type.bool.traits] began with \"Like all primitives\", but slices and str implement none of Clone, Copy or Sized, and raw pointers implement neither Send nor Sync. A specification-style document has to be precise, because readers and tooling rely on each rule meaning exactly what it says.",
     solution:
@@ -1120,13 +1120,13 @@ export const projects: ProjectEntry[] = [
     results: [
       "Opened PR #2411 to resolve issue #2408 in rust-lang/reference",
       "Applied a maintainer's review suggestion; all CI checks (spec build, style and code tests) pass",
-      "Status: open and awaiting merge",
+      "Reviewed by a maintainer; review thread resolved and the PR is awaiting merge",
     ],
     images: [],
     videos: [],
     githubUrl: "https://github.com/rust-lang/reference/pull/2411",
     openSource: true,
-    contributionStatus: "In review",
+    contributionStatus: "Reviewed · Awaiting merge",
   },
   {
     id: "home-assistant",
