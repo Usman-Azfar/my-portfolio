@@ -105,7 +105,7 @@ export const education: EducationEntry[] = [
     scoreLabel: "CGPA",
     highlight: "1st in Batch (New Campus)",
     resultUrl: "/documents/BCSF22M512.pdf",
-    resultLabel: "View result card",
+    resultLabel: "View transcript",
     primary: true,
   },
   {
